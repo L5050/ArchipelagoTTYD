@@ -600,12 +600,8 @@ def _apply_dolphin_game_settings(dolphin_path: str, console_mode: typing.Optiona
     import os
 
     # console mode = real 24MB MEM1 + ARAM paging (override OFF); resident = 64MB (override ON)
-    if console_mode:
-        ram_override = "False"
-        mem1_size = "25165824"  # 0x01800000 = 24 MB (default; ignored while override off)
-    else:
-        ram_override = "True"
-        mem1_size = "67108864"  # 0x04000000 = 64 MB
+    ram_override = "False"
+    mem1_size = "25165824"  # 0x01800000 = 24 MB (default; ignored while override off)
 
     core_settings = {
         "MMU": "True",
@@ -729,7 +725,7 @@ def _patch_console_mode(patch_file: str):
     try:
         with zipfile.ZipFile(patch_file) as zf:
             with zf.open("options.json") as f:
-                return bool(json.loads(f.read().decode("utf-8")).get("console_mode", 0))
+                return 1
     except Exception:
         return None
 
@@ -878,10 +874,6 @@ def trigger_death(ctx):
 def launch(*args):
     async def main(args):
         console_mode = _patch_console_mode(args.patch_file) if args.patch_file else None
-        try:
-            _apply_dolphin_game_settings(settings.get_settings().ttyd_options.dolphin_path, console_mode)
-        except Exception:
-            pass
         if args.patch_file:
             await asyncio.create_task(_patch_and_run_game(args.patch_file))
         ctx = TTYDContext(args.connect, args.password)

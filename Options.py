@@ -641,7 +641,6 @@ class RemoteItems(Toggle):
 @dataclass
 class TTYDOptions(PerGameCommonOptions):
     death_link: DeathLink
-    console_mode: ConsoleMode
     multiplayer: MultiplayerToggle
     remote_items: RemoteItems
     goal: Goal

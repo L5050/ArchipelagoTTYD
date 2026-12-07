@@ -341,7 +341,7 @@ class TTYDContext(cmmCtx):
             self.slot = args["slot"]
             self.slot_data = args["slot_data"]
             self.team = args["team"]
-            self._ghost_multiplayer = bool(self.slot_data.get("multiplayer", 1))
+            self._ghost_multiplayer = bool(0)
             if not self._ghost_multiplayer:
                 if Ghosts.VLINK_TAG in self.tags:
                     self.tags = set(self.tags) - {Ghosts.VLINK_TAG}

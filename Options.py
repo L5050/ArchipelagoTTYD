@@ -612,21 +612,12 @@ class YoshiName(FreeText):
     default = "Yoshi"
 
 
-class ConsoleMode(Toggle):
+class HardModeToggle(Toggle):
     """
-    ONLY ENABLE THIS IF YOU WANT TO PLAY ON CONSOLE.
-    This will disable all Multiplayer features, and cause the game to be patched in a way that is compatible with console play.
-    The game may lose some functionality compared to the PC version when this is enabled, and is intended for users who want to play the mod on console solo.
+    Enable this if you want to have a significantly more difficult experience, full documentation in the github readme.
+    Compatible with enemy/boss rando.
     """
-    display_name = "Console Mode"
-
-
-class MultiplayerToggle(DefaultOnToggle):
-    """
-    Toggle multiplayer features on or off.
-    Turning this off means you will not see any other players in-game.
-    """
-    display_name = "Multiplayer"
+    display_name = "Hard Mode"
 
 
 class RemoteItems(Toggle):
@@ -641,7 +632,7 @@ class RemoteItems(Toggle):
 @dataclass
 class TTYDOptions(PerGameCommonOptions):
     death_link: DeathLink
-    multiplayer: MultiplayerToggle
+    hard_mode: HardModeToggle
     remote_items: RemoteItems
     goal: Goal
     goal_stars: GoalStars

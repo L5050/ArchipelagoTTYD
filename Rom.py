@@ -148,9 +148,9 @@ class TTYDPatchExtension(APPatchExtension):
         caller.patcher.dol.data.write(seed_options.get("boss_randomizer", 0).to_bytes(1, "big"))
         caller.patcher.dol.data.seek(0x280)
         caller.patcher.dol.data.write(seed_options.get("boss_stat_scaling", 0).to_bytes(1, "big"))
-        console = 1
+        hard_mode = bool(seed_options.get("hard_mode", 0))
         caller.patcher.dol.data.seek(0x281)
-        caller.patcher.dol.data.write((1 if console else 0).to_bytes(1, "big"))
+        caller.patcher.dol.data.write((1 if hard_mode else 0).to_bytes(1, "big"))
         caller.patcher.dol.data.seek(0x282)
         caller.patcher.dol.data.write(seed_options.get("moon_speed", 0).to_bytes(1, "big"))
         caller.patcher.dol.data.seek(0x283)
@@ -483,7 +483,7 @@ def write_files(world: "TTYDWorld", patch: TTYDProcedurePatch) -> None:
         "badge_bp": world.options.badge_bp.value,
         "badge_fp": world.options.badge_fp.value,
         "partner_fp": world.options.partner_fp.value,
-        "console_mode": 1,
+        "hard_mode": world.options.hard_mode,
         "remote_items": world.options.remote_items.value,
         "moon_speed": world.options.moon_speed.value,
         "troubles": world.options.troublesanity.value,

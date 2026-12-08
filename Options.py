@@ -442,7 +442,7 @@ class MirrorMode(Toggle):
     display_name = "Mirror Mode"
 
 
-class AlwaysSucceedConditions(Toggle):
+class AlwaysSucceedConditions(DefaultOnToggle):
     """
     Enable this to make it so the battle condition in fights in the Glitz Pit
     will always be fulfilled, regardless of their actual fulfillment.

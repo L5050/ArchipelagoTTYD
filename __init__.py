@@ -107,6 +107,21 @@ class TTYDWorld(World):
     bosses: list[BossEncounter] = None
     ut_can_gen_without_yaml = True
 
+    def randomize_enemy_boss_pools(self) -> None:
+        if self.options.boss_randomizer.value == BossRandomizer.option_vanilla:
+            return
+        if self.options.enemy_randomizer == EnemyRandomizer.option_vanilla:
+            return 
+        lengthEnemies = len(self.encounters)
+        combined = self.encounters + self.bosses
+        groups = [b.enemy_ids[:] for b in combined]
+        self.random.shuffle(groups)
+        for entry, new_ids in zip(combined, groups):
+            entry.enemy_ids = new_ids
+        self.encounters = combined[:lengthEnemies]
+        self.bosses = combined[lengthEnemies:]
+        return
+        
 
     def generate_early(self) -> None:
         self.disabled_locations = set()
@@ -221,6 +236,7 @@ class TTYDWorld(World):
             randomize_encounters(self)
         if self.options.boss_randomizer != BossRandomizer.option_vanilla:
             randomize_bosses(self)
+        self.randomize_enemy_boss_pools()
         self.configure_vanilla_locations()
         if self.options.tattlesanity:
             extra_disabled = [location.name for name, locations in get_regions_dict().items()
@@ -645,7 +661,7 @@ class TTYDWorld(World):
             if self.options.enemy_randomizer != EnemyRandomizer.option_vanilla
             or self.options.boss_randomizer != BossRandomizer.option_vanilla
             else get_tattle_rules_dict(),
-            "multiplayer": self.options.multiplayer.value,
+            "hard_mode": self.options.hard_mode.value,
             "remote_items": self.options.remote_items.value,
             "troublesanity": self.options.troublesanity.value,
         }

@@ -600,8 +600,8 @@ def _apply_dolphin_game_settings(dolphin_path: str, console_mode: typing.Optiona
     import os
 
     # console mode = real 24MB MEM1 + ARAM paging (override OFF); resident = 64MB (override ON)
-    ram_override = "False"
-    mem1_size = "25165824"  # 0x01800000 = 24 MB (default; ignored while override off)
+    ram_override = "true"
+    mem1_size = "67108864"  # 0x01800000 = 24 MB (default; ignored while override off)
 
     core_settings = {
         "MMU": "True",

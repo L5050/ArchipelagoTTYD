@@ -725,7 +725,7 @@ def _patch_console_mode(patch_file: str):
     try:
         with zipfile.ZipFile(patch_file) as zf:
             with zf.open("options.json") as f:
-                return 1
+                return 0
     except Exception:
         return None
 
@@ -874,6 +874,10 @@ def trigger_death(ctx):
 def launch(*args):
     async def main(args):
         console_mode = _patch_console_mode(args.patch_file) if args.patch_file else None
+        try:
+            _apply_dolphin_game_settings(settings.get_settings().ttyd_options.dolphin_path, console_mode)
+        except Exception:
+            pass
         if args.patch_file:
             await asyncio.create_task(_patch_and_run_game(args.patch_file))
         ctx = TTYDContext(args.connect, args.password)

@@ -194,6 +194,46 @@ class TTYDPatchExtension(APPatchExtension):
         caller.patcher.dol.data.seek(0x3C2604)
         caller.patcher.dol.data.write(int.to_bytes(0xEBC, 4, "big"))
 
+        # memory patches and stuff
+        caller.patcher.dol.data.seek(0x3C25FC)
+        caller.patcher.dol.data.write(int.to_bytes(0x33F4, 4, "big"))
+        caller.patcher.dol.data.seek(0x3C2604)
+        caller.patcher.dol.data.write(int.to_bytes(0x1178, 4, "big"))
+        caller.patcher.dol.data.seek(0x297FB4)
+        caller.patcher.dol.data.write(int.to_bytes(0x48000014, 4, "big"))
+        caller.patcher.dol.data.seek(0x297E74)
+        caller.patcher.dol.data.write(int.to_bytes(0x38A503FF, 4, "big"))
+        caller.patcher.dol.data.seek(0x2D368)
+        caller.patcher.dol.data.write(int.to_bytes(0x3C008200, 4, "big"))
+        caller.patcher.dol.data.write(int.to_bytes(0x901E0000, 4, "big"))
+        caller.patcher.dol.data.write(int.to_bytes(0x3C0083F0, 4, "big"))
+        caller.patcher.dol.data.write(int.to_bytes(0x901D0000, 4, "big"))
+        caller.patcher.dol.data.write(int.to_bytes(0x48000034, 4, "big"))
+        caller.patcher.dol.data.seek(0xDC7C)
+        caller.patcher.dol.data.write(int.to_bytes(0x3C800001, 4, "big"))
+        caller.patcher.dol.data.seek(0xDC90)
+        caller.patcher.dol.data.write(int.to_bytes(0x38804000, 4, "big"))
+        caller.patcher.dol.data.seek(0xDCA4)
+        caller.patcher.dol.data.write(int.to_bytes(0x3CA00001, 4, "big"))
+        caller.patcher.dol.data.seek(0xDCB4)
+        caller.patcher.dol.data.write(int.to_bytes(0x38A04000, 4, "big"))
+        caller.patcher.dol.data.seek(0x3E814)
+        caller.patcher.dol.data.write(int.to_bytes(0x3860FFFF, 4, "big"))
+        caller.patcher.dol.data.seek(0x3E818)
+        caller.patcher.dol.data.write(int.to_bytes(0x4800042C, 4, "big"))
+        caller.patcher.dol.data.seek(0x3F884)
+        caller.patcher.dol.data.write(int.to_bytes(0x38C00200, 4, "big"))
+        for _off in (0x3EF48, 0x3EFF8, 0x3F068, 0x3F118, 0x3F188, 0x3F238,
+                      0x3F2A8, 0x3F358, 0x3F3C4, 0x3F474, 0x3F4EC, 0x3F59C,
+                      0x3F60C, 0x3F6BC, 0x3F72C, 0x3F7DC, 0x3FD74, 0x3FE24):
+            caller.patcher.dol.data.seek(_off)
+            caller.patcher.dol.data.write(int.to_bytes(0x3C040040, 4, "big"))
+        caller.patcher.dol.data.seek(0x3FB18)
+        caller.patcher.dol.data.write(int.to_bytes(0x3C050040, 4, "big"))
+        for _off in (0x3F9B4, 0x3FB30, 0x3FE7C):
+            caller.patcher.dol.data.seek(_off)
+            caller.patcher.dol.data.write(int.to_bytes(0x3C800040, 4, "big"))
+        
         # Keep every AP-priced shop item's SELL price under its shop buy price
         # (vanilla dishes sell for up to 150, and consumables/badges can be
         # infinitely repurchasable depending on shop_purchase_limit). Same curve

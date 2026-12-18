@@ -266,6 +266,8 @@ class TTYDPatchExtension(APPatchExtension):
         caller.patcher.iso.add_new_file("files/mod/enemies.bin", io.BytesIO(caller.get_file("enemies.bin")))
         caller.patcher.iso.add_new_file("files/mod/bosses.bin", io.BytesIO(caller.get_file("bosses.bin")))
         caller.patcher.iso.add_new_file("files/mod/tracker.bin", io.BytesIO(caller.get_file("tracker.bin")))
+        musicFile = io.BytesIO(pkgutil.get_data(__name__, f"data/sys_mmc1_32k.stm"))
+        caller.patcher.iso.changed_files["files/sound/stream/sys_mmc1_32k.stm"] = musicFile
         def pad32(data: bytes) -> bytes:
             # msgLoad reads these off disc with 32-byte DVD granularity.
             return data + b'\x00' * (-len(data) % 32)

@@ -114,8 +114,10 @@ class TTYDWorld(World):
             return 
         excluded_boss1 = "btlgrp_las_las_29_black_peach_1"
         excluded_boss2 = "btlgrp_las_las_29_black_peach_2"
-        valid_bosses = [b for b in self.bosses if b.name != excluded_boss1 if b.name != excluded_boss2]
-        valid_enemies = [e for e in self.encounters if "aji_01" not in e.name]
+        #valid_bosses = [b for b in self.bosses if b.name != excluded_boss1 if b.name != excluded_boss2]
+        #valid_enemies = [e for e in self.encounters if "aji_01" not in e.name]
+        valid_bosses = [0x17, 0x84, 0xAB]
+        valid_enemies = []
         combined = valid_enemies + valid_bosses
         groups = [b.enemy_ids[:] for b in combined]
         self.random.shuffle(groups)
